@@ -52,7 +52,7 @@ There is a fundamental conflict of interest in university communications. Instit
 **Chunk size**: 1,000 characters (approx. 200-250 tokens)
 **Overlap**: 150 characters
 
-**Reasoning**: Because we are using Crawl4AI for our document ingestion pipeline, all of our raw text sources (Reddit HTML pages and RateMyProfessor PDFs) are automatically cleaned and converted into structured Markdown text. Since we are already generating this clean Markdown foundation, the most robust approach is to leverage a Markdown-aware recursive character splitter.
+**Reasoning**: Because the document ingestion pipeline uses a custom Python script with regex-based normalization, all of the raw text sources (such as text-based forum dumps and scraped reviews) are programmatically cleaned and structured into tidy Markdown text. Since we are generating this clean Markdown foundation natively during the read phase, the most robust approach is to leverage a Markdown-aware recursive character splitter.
 
 The dataset consists of highly subjective, decentralized student opinions (Reddit comments and RateMyProfessor reviews). This type of text is naturally bursty because students leave short, highly concentrated blocks of text.
 
@@ -158,7 +158,7 @@ AI Tool: Gemini 3.1 Pro / Claude Sonnet
 
 What you will give it as input: The Data Source Strategy and Chunking Strategy sections from this document.
 
-This exact instruction: "Write a Python script using Crawl4AI to convert our local course files to Markdown text. Then, use LangChain's RecursiveCharacterTextSplitter to split that text into chunks of 1,000 characters with a 150-character overlap."
+This exact instruction: "Write a Python script using pure Python and regular expressions to read and clean our local course files into structured Markdown text. Then, use LangChain's RecursiveCharacterTextSplitter to split that text into chunks of 1,000 characters with a 150-character overlap."
 
 What you expect it to produce: A working Python script (ingest.py) that reads the files, cleans them up, cuts them into chunks, and prints out a quick test of Chunk #1 and Chunk #2 so we can verify the overlap.
 
