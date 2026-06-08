@@ -1,0 +1,30 @@
+SOURCE: Rate My Professors — University of Texas at Arlington
+PROFESSOR: Dr. Huang
+COURSE: CS 4308 — Concepts of Programming Languages
+DEPARTMENT: Computer Science
+
+---
+
+Review 1 | Rating: 4/5 | Difficulty: 4/5
+Huang is a rigorous professor but a good one. CS 4308 covers a lot — functional programming, type systems, parsing, lambda calculus. The lectures are dense. Do not skip class. The textbook is assigned but Huang says himself in the first week that you can pass the course without it if you pay attention in lecture. I never bought it and got a B+.
+
+Review 2 | Rating: 3/5 | Difficulty: 5/5
+Hard course, hard professor. Huang knows his stuff but moves very fast. Exams are brutal — lots of writing out grammar rules and tracing recursive functions. The textbook was not helpful for the exam style. I studied from my lecture notes exclusively. Partial credit is given which saved me more than once.
+
+Review 3 | Rating: 5/5 | Difficulty: 4/5
+If you like theory, Huang is great. He makes concepts like lambda calculus and formal grammars actually make sense. Lectures are self-contained — everything you need for the exam comes from class. The textbook is good background reading but Huang does not test directly from it. Programming assignments use Haskell and Prolog which are new to most students — start early.
+
+Review 4 | Rating: 4/5 | Difficulty: 4/5
+Tough but fair. Huang's exams are hard but he grades with partial credit and explains every answer during review sessions. The textbook is not required in practice — Huang's lecture slides cover the exam material. Office hours are worth going to. He answers questions patiently and gives hints without just giving you the answer.
+
+Review 5 | Rating: 2/5 | Difficulty: 5/5
+This course almost broke me. The material is genuinely hard and Huang's delivery assumes you already know more than you do. Textbook didn't help much — too abstract for the way Huang tests. I ended up forming a study group with classmates and that's the only reason I passed. Not a bad person, just assumes too much prior knowledge.
+
+Review 6 | Rating: 5/5 | Difficulty: 3/5
+Huang is my favorite CS professor at UTA. He is incredibly smart and makes you feel like you're learning real computer science, not just syntax. Exams test concepts not memorization. He provides a formula sheet for the formal grammar sections. No need to buy the textbook — lectures are comprehensive and slides are posted on Canvas same day.
+
+Review 7 | Rating: 3/5 | Difficulty: 4/5
+Average experience. Huang is clearly an expert but the course is dry if you're not into PLs theory. Exams are all written — no multiple choice, which surprised me. Partial credit is generous. I bought the textbook and barely used it. All exam material came from lecture. Homework is graded for effort more than correctness which is nice.
+
+Review 8 | Rating: 4/5 | Difficulty: 4/5
+Good professor for an advanced course. Huang expects you to think, not just memorize. The textbook is optional in practice — I skimmed it twice and relied on lecture notes for everything else. Two midterms and a final. Final is comprehensive but he gives a review sheet. Programming assignments are graded fairly strictly — read the specs carefully.

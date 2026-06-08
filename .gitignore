@@ -1,20 +1,49 @@
-# API keys — never commit these
+# Environment — NEVER commit this
 .env
 
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
 *.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# Virtual environment
 .venv/
 venv/
+ENV/
 env/
+
+# ChromaDB persistent store (rebuild with python src/embed.py)
+chroma_db/
+
+# Evaluation outputs (generated at runtime)
+eval_report.md
+eval_results.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace
 
 # Jupyter
 .ipynb_checkpoints/
-
-# ChromaDB local storage
-chroma_db/
-chroma/
-
-# macOS
-.DS_Store
+*.ipynb

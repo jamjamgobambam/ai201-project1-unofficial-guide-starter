@@ -1,0 +1,40 @@
+SOURCE: Reddit — r/utarlington
+THREAD: "CS 4308 with Huang — survival guide?"
+URL: https://www.reddit.com/r/utarlington/
+
+---
+
+Original Post (u/haskell_is_scary):
+Registered for CS 4308 with Huang next semester. I've heard it's one of the hardest CS courses at UTA. Anyone who's taken it — what do I actually need to know going in, and how do I not fail?
+
+---
+
+Reply (u/survived_4308):
+I took it last spring. Here's what actually matters: (1) Go to every lecture. The exam material is 100% from his slides, not the textbook. (2) Practice writing grammar rules by hand — he will ask you to do this on exams. (3) The Haskell and Prolog assignments are graded on correctness, start early. (4) He gives partial credit on written exams so show all your work even if you're unsure.
+
+Reply (u/pl_theory_enjoyer):
+The textbook is basically unnecessary. Huang covers everything in lecture and his slides are posted on Canvas. I never opened the book and passed with a B+. What you really need is to understand the concepts — lambda calculus, type systems, context-free grammars — because exams test understanding not memorization.
+
+Reply (u/haskell_is_scary):
+Is lambda calculus on every exam or just the midterm?
+
+Reply (u/survived_4308):
+Lambda calculus shows up on both midterms and the final. Beta reduction specifically. He gives a reference sheet for the formal grammar sections but not for lambda calc — you need to know that cold.
+
+Reply (u/uta_cs_seniorita):
+Huang's office hours are underutilized. I went twice and both times it was just me and one other student. He's incredibly helpful one-on-one and will work through problems with you. If you're stuck on an assignment, go see him.
+
+Reply (u/functional_freshman):
+Prolog was the hardest part for me personally. The logic programming paradigm is just so different from imperative thinking. Huang explains it well in lecture but you need to actually write Prolog code to understand it. The assignments help but I wish there were more small practice problems.
+
+Reply (u/pl_theory_enjoyer):
+To answer the original question directly: the main trap is thinking you can catch up by reading the textbook. You can't. The exam questions are based on Huang's specific way of explaining things in lecture. Notes > textbook, always.
+
+Reply (u/survived_4308):
+One more thing — the programming assignments are worth a significant portion of your grade. Don't treat them as secondary to exam prep. I've seen people bomb the projects and not be able to recover even with good exam scores. Budget time for both.
+
+Reply (u/haskell_is_scary):
+This is really helpful. So: attend every lecture, prioritize his slides over textbook, practice grammar derivations and lambda calc, start assignments early, use his office hours. Got it. Feeling slightly less terrified now.
+
+Reply (u/uta_cs_seniorita):
+That's basically it. Also find a study group. The concepts are hard to internalize alone — explaining them to someone else is the fastest way to know if you actually understand them.

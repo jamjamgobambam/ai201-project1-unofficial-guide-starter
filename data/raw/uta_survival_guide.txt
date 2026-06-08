@@ -1,0 +1,64 @@
+SOURCE: UTA Student Wiki — Unofficial Survival Guide
+DOCUMENT: Course & Professor Selection Tips for UTA Students
+MAINTAINED BY: r/utarlington community contributors
+
+---
+
+SECTION 1: How to Use Rate My Professors for UTA
+
+Rate My Professors has decent coverage for UTA but the reviews vary in quality. For popular CS and Engineering courses, you'll find 10-30 reviews per professor. For smaller departments or adjunct instructors, you might find 2-3 or none at all.
+
+Key things to look for in RMP reviews: (1) Is the professor's exam content consistent with what they teach in lecture? Reviews that say "exams come from lecture not textbook" are gold. (2) Do they curve? Look for mentions of specific curve amounts — "8 point curve on midterm" is more useful than "curves sometimes." (3) What's the actual workload? Reviews that quantify (hours per project, number of assignments) are more trustworthy than vague difficulty ratings.
+
+---
+
+SECTION 2: CS Department Tips
+
+The CS department at UTA has a range of instructors. A few patterns students consistently report:
+
+Upper-division courses (3000+ level) tend to be where professor quality matters most. The foundational CS courses (data structures, algorithms, software engineering) are gatekeepers — take them with professors who are known for clear explanations and fair exams.
+
+CS 3354 (Software Engineering): Kosta is frequently recommended. Consistent grading, reliable curves, well-organized course. The group project is the main variable — your team determines your experience more than the professor at that point.
+
+CS 4308 (Programming Languages): Huang is the main instructor. High difficulty course by nature. His teaching is strong but the material is dense. Key student strategy: attend every lecture, prioritize slides over textbook, practice grammar derivations early. The written exam format (no multiple choice) surprises students who expect bubble sheets.
+
+CSE 4309 (Machine Learning): Chen's course is considered one of the most rigorous in the department. Students who take it in a heavy semester often regret it. Students who take it with bandwidth call it the best course they took at UTA. The programming projects (implementing ML algorithms from scratch, 10-15 hours each) are the core learning mechanism.
+
+---
+
+SECTION 3: Math Department Tips
+
+MATH 2425 (Calculus II) is a weed-out course for engineering and science majors. The difficulty varies somewhat by instructor but the material is inherently challenging.
+
+Tariq is one of the more recommended instructors for Calc II. His lectures are methodical and he gives meaningful partial credit. The consistent advice from students who passed: do ALL the practice problems in each textbook chapter — not just the assigned ones, not just the odd-numbered ones, all of them. Tariq models his exam questions after the harder end of the practice problem sets.
+
+---
+
+SECTION 4: Engineering Department Tips
+
+ENGR 1250 (Intro to Engineering) is required for all first-year engineering students. It is not a technical course — it covers engineering ethics, design thinking, teamwork, and professional skills.
+
+Patel is consistently recommended for this course. Students highlight his organization and approachability. The most important thing to know: attendance is tracked every class and counts toward your grade. This is not a course you can skip and make up with exam performance — there are no exams. Grade = attendance + participation + team design project.
+
+---
+
+SECTION 5: Registration Strategy
+
+Registration for popular courses at UTA is competitive. CS upper-division courses fill fast. A few tactics:
+
+1. Know your exact registration time and have your backup courses ready in your cart.
+2. RMP ratings alone don't tell you about time slots — a highly-rated professor at 8am may serve you worse than a lower-rated one at 2pm, depending on your schedule.
+3. Professors who are described as "curves exams consistently" are lower-risk than those described as "sometimes curves depending on class performance."
+4. Course load balance: students consistently recommend not taking Chen's ML and Huang's PLs in the same semester unless you want to lose all personal time.
+
+---
+
+SECTION 6: Office Hours — The Most Underused Resource
+
+Every student advisor at UTA will tell you to use office hours. Most students don't. The ones who do consistently report better grades and less exam anxiety.
+
+For CS courses: Huang and Kosta both hold regular office hours and students who attend report getting helpful hints and clarification. Chen's office hours are reportedly very useful for the ML projects — he'll review your approach before you implement it.
+
+For Math: Tariq's office hours are helpful for calc II — bring a specific problem, not a vague "I don't get it" — he responds better to specific questions.
+
+General rule: Go at least once before the first midterm to establish the relationship. Professors who know your face grade your work differently (in a good way).
