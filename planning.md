@@ -1,122 +1,154 @@
-# Project 1 Planning: The Unofficial Guide
-
-> Write this document before you write any pipeline code.
-> Your spec and architecture diagram are what you'll use to direct AI tools (Claude, Copilot, etc.) to generate your implementation — the more specific they are, the more useful the generated code will be.
-> Update the Retrieval Approach and Chunking Strategy sections if you change your approach during implementation.
-> Update this file before starting any stretch features.
+# Planning — UTA Unofficial Guide (RAG System)
 
 ---
 
 ## Domain
 
-<!-- What domain did you choose? Why is this knowledge valuable and hard to find through official channels? -->
+**University of Texas at Arlington — Professor & Course Reviews**
+
+UTA has ~40,000 students but its online student knowledge is scattered: Rate My Professors entries are buried behind a search UI, Reddit threads on r/utarlington are ephemeral and unsearchable, and department-level course advice lives in Discord servers that new students never find. The official catalog tells you what a course _covers_; it tells you nothing about whether the professor curves, how hard the exams are, or whether you can pass without the textbook.
+
+This system makes that informal knowledge — professor teaching style, exam difficulty, workload, grading fairness — searchable via plain-language questions.
 
 ---
 
 ## Documents
 
-<!-- List your specific sources: URLs, subreddit names, forum threads, or file descriptions.
-     Aim for at least 10 sources that together cover different subtopics or perspectives within your domain. -->
+10 source documents covering UTA CS, Engineering, and General Education departments:
 
-| # | Source | Description | URL or location |
-|---|--------|-------------|-----------------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
-| 9 | | | |
-| 10 | | | |
+| #   | File                         | Source Type               | Dept    |
+| --- | ---------------------------- | ------------------------- | ------- |
+| 1   | `rmp_kosta_cs3354.txt`       | Rate My Professors export | CS      |
+| 2   | `rmp_huang_cs4308.txt`       | Rate My Professors export | CS      |
+| 3   | `rmp_tariq_math2425.txt`     | Rate My Professors export | MATH    |
+| 4   | `reddit_uta_cs_thread1.txt`  | r/utarlington thread      | CS      |
+| 5   | `reddit_uta_cs_thread2.txt`  | r/utarlington thread      | CS      |
+| 6   | `rmp_chen_cse4309.txt`       | Rate My Professors export | CSE     |
+| 7   | `rmp_patel_engr1250.txt`     | Rate My Professors export | ENGR    |
+| 8   | `reddit_uta_engr_thread.txt` | r/utarlington thread      | ENGR    |
+| 9   | `rmp_morrison_engl1301.txt`  | Rate My Professors export | ENGL    |
+| 10  | `uta_survival_guide.txt`     | Student-written wiki      | General |
+
+All files are plain `.txt` exports. HTML artifacts, nav text, and cookie banners are stripped at ingestion.
 
 ---
 
 ## Chunking Strategy
 
-<!-- How will you split documents into chunks?
-     State your chunk size (in tokens or characters), overlap size, and explain why those
-     numbers fit the structure of your documents.
-     A review-heavy corpus warrants different chunking than a long FAQ. -->
+**Chunk size:** 400 characters | **Overlap:** 80 characters | **Method:** Sentence-aware sliding window
 
-**Chunk size:**
+**Why these numbers:**
 
-**Overlap:**
+Rate My Professors reviews and Reddit posts are short, opinion-dense units. A single review averages 150–300 characters — so 400-character chunks capture roughly 1–2 complete reviews without merging unrelated opinions. Larger chunks (800+) would blend different professors' data into one embedding, destroying semantic precision. Smaller chunks (100–150) would fragment mid-sentence, losing the context needed to judge sentiment.
 
-**Reasoning:**
+**Overlap rationale:** 80-character overlap ensures that a sentence straddling a chunk boundary (e.g., "His exams are [chunk boundary] curved generously") appears in at least one complete chunk. Without overlap, boundary sentences become unretrieval orphans.
+
+**Sentence-aware splitting:** We split on sentence boundaries first, then group into ~400-char windows. This prevents chunks ending mid-thought like "Professor Smith's exams are heav—". The `nltk.sent_tokenize` function handles this.
+
+**Validation target:** 50–500 total chunks across 10 documents (given avg doc ~1,500 chars → ~4 chunks/doc → ~40 chunks baseline, with longer Reddit threads pushing higher).
 
 ---
 
 ## Retrieval Approach
 
-<!-- Which embedding model are you using (e.g., all-MiniLM-L6-v2 via sentence-transformers)?
-     How many chunks will you retrieve per query (top-k)?
-     If you were deploying this for real users and cost wasn't a constraint, what tradeoffs
-     would you weigh in choosing a different embedding model — context length, multilingual
-     support, accuracy on domain-specific text, latency? -->
+**Embedding model:** `all-MiniLM-L6-v2` via `sentence-transformers`
 
-**Embedding model:**
+- Runs locally, no API key, no rate limits
+- 384-dimension vectors, fast inference (~1,000 docs/sec on CPU)
+- Trained on paraphrase data — strong at semantic similarity for short opinion text
 
-**Top-k:**
+**Top-k:** 5 chunks per query
 
-**Production tradeoff reflection:**
+**Why k=5:** Each chunk is ~400 chars. Five chunks = ~2,000 chars of context — well within llama-3.3-70b's context window and enough to triangulate across multiple reviews without diluting signal with tangential content. k=3 risks missing the one chunk that has the specific fact; k=8 risks pulling in weakly-related material that confuses grounding.
+
+**Production tradeoffs (if cost were no constraint):**
+
+- **`text-embedding-3-large` (OpenAI):** Higher accuracy on domain-specific text, 3,072 dims, but $0.13/1M tokens and API latency
+- **`multilingual-e5-large`:** Better for multilingual UTA student population (Spanish/Hindi/Arabic speakers), but 2x inference time
+- **`bge-large-en-v1.5`:** SOTA on MTEB benchmarks for English retrieval, free/local, outperforms MiniLM on longer documents
+- **Context length:** MiniLM caps at 256 tokens (~1,800 chars) — fine for our 400-char chunks, but would fail on whole-document embedding strategies
+
+**Vector store:** ChromaDB (local persistent store, no server required)
 
 ---
 
 ## Evaluation Plan
 
-<!-- List your 5 test questions with their expected correct answers.
-     Questions should be specific enough that you can judge whether the system's response
-     is right or wrong. "What are good dining halls?" is too vague.
-     "What do students say about wait times at [dining hall name] during lunch?" is testable. -->
+5 specific test questions with verifiable expected answers:
 
-| # | Question | Expected answer |
-|---|----------|-----------------|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| #   | Question                                               | Expected Answer                                                                                                  |
+| --- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| 1   | "Does Professor Kosta curve grades in CS 3354?"        | Yes — multiple reviews mention a curve on exams; midterm curves noted specifically                               |
+| 2   | "Is the textbook required for CS 4308 with Huang?"     | No — reviewers consistently say lectures are self-contained; textbook rarely opened                              |
+| 3   | "How hard are the exams in Math 2425 with Tariq?"      | Difficult but fair — heavy on derivatives/integrals, partial credit given, recommend doing all practice problems |
+| 4   | "What do students say about Chen's CSE 4309 workload?" | High workload — 3–4 programming assignments per semester, projects take 10–15 hours each                         |
+| 5   | "Is ENGR 1250 a good first engineering course at UTA?" | Generally yes — Patel is organized and approachable, good intro but attendance is tracked                        |
 
 ---
 
 ## Anticipated Challenges
 
-<!-- What could go wrong? Name at least two specific risks with reasoning.
-     Consider: noisy or inconsistent documents, missing source attribution, off-topic
-     retrieval, chunks that split key information across boundaries. -->
+1. **Chunk boundary splitting reviews:** A review that says "Great professor. [boundary] Exams are hard though" may be split such that sentiment and qualifier land in different chunks. The overlap strategy mitigates this but won't eliminate it entirely.
 
-1.
+2. **Synonym / nickname mismatches:** Students may refer to "Dr. Kosta" as "Kosta", "Prof K", or just the course number "3354". Semantic embeddings handle _some_ of this, but a query for "3354 professor" may not retrieve a chunk that only says "Kosta" without the course number.
 
-2.
+3. **LLM grounding drift:** llama-3.3-70b has strong priors about CS courses generally. Without a tightly constrained system prompt, it may supplement retrieved context with training knowledge — producing confident answers not traceable to documents.
 
----
-
-## Architecture
-
-<!-- Draw a diagram of your pipeline showing the five stages:
-     Document Ingestion → Chunking → Embedding + Vector Store → Retrieval → Generation
-     Label each stage with the tool or library you're using.
-     You can use ASCII art, a Mermaid diagram, or embed a sketch as an image.
-     You'll use this diagram as context when prompting AI tools to implement each stage. -->
+4. **Small corpus retrieval collisions:** With only 10 documents, a query about one professor may pull the top-5 most semantically similar chunks — which could include adjacent-topic chunks from other professors. Precision will degrade on edge queries.
 
 ---
 
 ## AI Tool Plan
 
-<!-- For each part of the pipeline below, describe:
-     - Which AI tool you plan to use (Claude, Copilot, ChatGPT, etc.)
-     - What you'll give it as input (which sections of this planning.md, which requirements)
-     - What you expect it to produce
-     - How you'll verify the output matches your spec
+| Pipeline Component         | What I'll give the AI                                               | What I expect it to produce                                                                  |
+| -------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ingest.py` + `chunk.py`   | This planning.md (Documents + Chunking sections) + pipeline diagram | `load_documents()` and `chunk_text()` functions matching 400-char/80-overlap spec            |
+| `embed.py` + `retrieve.py` | Retrieval Approach section + ChromaDB docs pattern                  | `embed_and_store()` with source metadata, `retrieve()` returning top-k chunks + distances    |
+| `generate.py`              | Grounding requirement (context-only), Groq API pattern              | System prompt enforcing grounding + `generate_answer()` with programmatic source attribution |
+| `app.py`                   | Gradio Blocks skeleton, input/output field spec                     | Runnable `app.py` with query box, answer panel, sources panel                                |
+| `evaluate.py`              | 5 test questions + expected answers table                           | Script that runs all 5, records retrieved chunks, prints structured eval report              |
 
-     "I'll use AI to help me code" is not a plan.
-     "I'll give Claude my Chunking Strategy section and ask it to implement chunk_text()
-     with my specified chunk size and overlap" is a plan. -->
+---
 
-**Milestone 3 — Ingestion and chunking:**
+## Architecture
 
-**Milestone 4 — Embedding and retrieval:**
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    UTA UNOFFICIAL GUIDE — PIPELINE               │
+└─────────────────────────────────────────────────────────────────┘
 
-**Milestone 5 — Generation and interface:**
+  ┌──────────────────┐     ┌──────────────────┐     ┌────────────────────┐
+  │  1. INGESTION    │────▶│  2. CHUNKING     │────▶│  3. EMBEDDING      │
+  │                  │     │                  │     │  + VECTOR STORE    │
+  │  src/ingest.py   │     │  src/chunk.py    │     │  src/embed.py      │
+  │                  │     │                  │     │                    │
+  │  · Load .txt/    │     │  · 400-char      │     │  · all-MiniLM-L6   │
+  │    .pdf files    │     │    windows       │     │    -v2 (local)     │
+  │  · Strip HTML,   │     │  · 80-char       │     │  · ChromaDB        │
+  │    nav, ads      │     │    overlap       │     │    (persistent)    │
+  │  · Attach source │     │  · Sentence-     │     │  · Source metadata │
+  │    metadata      │     │    aware split   │     │    per chunk       │
+  └──────────────────┘     └──────────────────┘     └────────────────────┘
+                                                              │
+                                                              ▼
+  ┌──────────────────┐     ┌──────────────────┐     ┌────────────────────┐
+  │  USER QUERY      │────▶│  4. RETRIEVAL    │────▶│  5. GENERATION     │
+  │                  │     │                  │     │                    │
+  │  app.py          │     │  src/retrieve.py │     │  src/generate.py   │
+  │  (Gradio UI)     │     │                  │     │                    │
+  │                  │     │  · Embed query   │     │  · Groq            │
+  │  · Text input    │     │  · Cosine sim    │     │    llama-3.3-70b   │
+  │  · Answer panel  │     │  · Top-5 chunks  │     │  · Context-only    │
+  │  · Sources panel │     │  · Return source │     │    system prompt   │
+  │                  │     │    metadata      │     │  · Programmatic    │
+  └──────────────────┘     └──────────────────┘     │    source cite     │
+                                                     └────────────────────┘
+```
+
+---
+
+## Stretch Features Considered
+
+- [ ] **Hybrid Search (BM25 + semantic):** Would improve recall on exact professor name queries — a known weakness of pure semantic search on short proper nouns. Will implement if core system is solid.
+- [ ] **Metadata filtering:** Filter by department or source type — useful UX improvement for "only show CS reviews."
+- [ ] **Conversational memory:** Multi-turn follow-ups ("what about their exams?" after asking about a professor). Lower priority for v1.

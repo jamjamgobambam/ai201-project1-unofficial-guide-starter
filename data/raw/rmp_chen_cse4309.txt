@@ -1,0 +1,30 @@
+SOURCE: Rate My Professors — University of Texas at Arlington
+PROFESSOR: Dr. Chen
+COURSE: CSE 4309 — Machine Learning
+DEPARTMENT: Computer Science & Engineering
+
+---
+
+Review 1 | Rating: 4/5 | Difficulty: 5/5
+Chen is a great professor for ML but the workload is intense. Expect 3 to 4 programming assignments per semester, each taking 10 to 15 hours if you're doing it right. The assignments involve implementing algorithms from scratch — no sklearn allowed on most of them. Lectures explain the math well. Exams test theory and derivations, not just application.
+
+Review 2 | Rating: 5/5 | Difficulty: 5/5
+Best ML course at UTA, hardest too. Chen assigns 4 projects over the semester. Each one takes roughly 10 to 15 hours. You implement neural networks, decision trees, SVMs, and clustering from scratch in Python. The grading is strict on correctness but he gives partial credit for approach. If you want to actually learn ML (not just use libraries), take Chen.
+
+Review 3 | Rating: 3/5 | Difficulty: 5/5
+The workload is too heavy for a single course. Chen assigns programming projects that take 10+ hours each and the exams are also hard — full of math derivations. I felt like I was in over my head most of the semester. That said, I learned more in this class than in any other CS class. Not for the faint of heart.
+
+Review 4 | Rating: 4/5 | Difficulty: 4/5
+Chen is organized and the course content is excellent. Projects are the main learning vehicle — you build classifiers, regressors, and clustering algorithms yourself. Takes about 10 to 15 hours per project. Lectures are math-heavy but he explains gradient descent and backpropagation better than any YouTube video I found. Start projects early — do not wait until 48 hours before the deadline.
+
+Review 5 | Rating: 5/5 | Difficulty: 5/5
+One of the hardest courses I've taken but also the most rewarding. Chen's projects are genuinely challenging — implementing algorithms from scratch in numpy with no sklearn crutch. About 3 to 4 projects total, each 10 to 15 hours of work. Exams are written and test your understanding of the math. He is strict but fair. Go to office hours — he is very helpful there.
+
+Review 6 | Rating: 2/5 | Difficulty: 5/5
+Too much work, not enough support. Chen expects graduate-level effort from undergrads. The projects take 15+ hours each and the TAs are not always helpful. Exams require you to derive formulas from memory which felt unfair. The lecture content is good but the course load is unsustainable alongside other classes. Be very careful adding this to a heavy semester.
+
+Review 7 | Rating: 4/5 | Difficulty: 5/5
+Chen is rigorous but that's what makes his course valuable. The programming projects (3–4 per semester) are the real learning — you come out of this class actually understanding how ML algorithms work, not just how to call fit() and predict(). Each project is 10 to 15 hours. Exams are shorter than you'd expect but mathematically dense. Highly recommend if you can handle the load.
+
+Review 8 | Rating: 3/5 | Difficulty: 4/5
+Decent professor, very hard course. The projects are well-designed and you genuinely learn from doing them. 3 to 4 assignments, each taking around 10 to 15 hours. Lectures cover the math behind the algorithms. He answers Piazza questions quickly. The main criticism is that the grading rubric for projects is not always clear — sometimes you lose points for things not in the spec.

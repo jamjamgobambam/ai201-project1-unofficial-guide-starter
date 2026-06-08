@@ -1,0 +1,40 @@
+SOURCE: Reddit — r/utarlington
+THREAD: "Which CS professors should I avoid / seek out? (Fall 2023)"
+URL: https://www.reddit.com/r/utarlington/
+
+---
+
+Original Post (u/mavericks_cs_junior):
+Rising junior in CS here. Trying to plan my schedule for Fall. Which professors are worth fighting for in registration and which ones should I stay far away from? Specifically interested in upper-div CS courses.
+
+---
+
+Reply (u/uta_grad_2023):
+Kosta for CS 3354 is genuinely good. He curves exams and the slides are solid. Group project is the pain point but the professor himself is fair. Go to his office hours at least once — he gives hints on what to focus on before exams.
+
+Reply (u/cs_dropout_almost):
+Huang for 4308 is a beast of a course but if you care about actually learning programming language theory, he's the one to take. The textbook is basically optional — everything exam-relevant comes from his lectures. Haskell assignments are brutal but you'll actually understand functional programming after.
+
+Reply (u/uta_transfer_student):
+Avoid taking Chen for ML if you're in a heavy semester. The projects alone (3-4 of them, each 10-15 hours) will wreck your GPA in other classes. Amazing course if you have bandwidth. If not, wait for a lighter semester.
+
+Reply (u/coffee_fueled_coder):
++1 on Kosta. He's one of the few professors who actually curves consistently. Showed up to every class, took notes from the slides, got an A- with minimal panic. The trick is not missing class — he doesn't post recordings.
+
+Reply (u/nothingfails_uta):
+For 4309 with Chen — start the projects the day they're assigned. I cannot stress this enough. The specifications look simple until you start implementing. Budget 2 weeks per project at minimum. The course is incredibly valuable for industry but it's a time sink.
+
+Reply (u/late_night_ta):
+Huang's CS 4308 has written exams only — no multiple choice. He gives partial credit which is the only reason most people pass. The grammar derivation questions are the hardest part. Practice those specifically.
+
+Reply (u/pre_med_turned_cs):
+Anyone have thoughts on easier CS electives for GPA padding? Not trying to tank my GPA senior year.
+
+Reply (u/uta_grad_2023):
+If you want less pain, look at some of the networking or database electives — the load varies a lot by professor. CS 3354 with Kosta is one of the more manageable upper-div required courses.
+
+Reply (u/cs_dropout_almost):
+Chen's ML is not for GPA padding. It's for people who want to genuinely learn the material. The curve doesn't really bail you out there — you have to earn it.
+
+Reply (u/mavericks_cs_junior):
+This is super helpful. Sounds like Kosta for 3354 is a safe bet and Chen for 4309 is only worth it if I clear my schedule. Will plan accordingly. Thanks everyone.

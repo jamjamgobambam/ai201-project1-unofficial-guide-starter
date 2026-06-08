@@ -1,0 +1,37 @@
+SOURCE: Reddit — r/utarlington
+THREAD: "ENGR 1250 — is it actually useful or just a GPA filler?"
+URL: https://www.reddit.com/r/utarlington/
+
+---
+
+Original Post (u/first_year_maverick):
+Just got into UTA for engineering. ENGR 1250 is required in my first semester. Is it actually worth learning from or just box-checking? And is Patel the best instructor to take it with?
+
+---
+
+Reply (u/uta_engr_sophomore):
+It's both — useful in a foundational way but not technically hard. Patel is one of the better instructors for it. He's organized, explains the design thinking process well, and genuinely cares if students are lost. The course introduces you to engineering as a profession: ethics, problem-solving frameworks, teamwork. Not glamorous but useful to have in your head.
+
+Reply (u/engineering_ethics_fan):
+Patel is great. He makes the course feel worthwhile even when the content is introductory. The biggest thing to know: attendance is mandatory and tracked. He takes attendance every single class and it affects your grade. Miss 3+ classes and it starts to hurt. This surprises a lot of freshmen who thought college was all about personal responsibility.
+
+Reply (u/first_year_maverick):
+How strict is the attendance policy exactly?
+
+Reply (u/uta_engr_sophomore):
+It's in the syllabus but Patel enforces it consistently. Each unexcused absence after the first 2-3 (he's lenient early) takes points off your participation grade. The participation grade is a real chunk of your final grade, not just a bonus. So missing class regularly can drop you from an A to a B or worse even if you ace the project.
+
+Reply (u/design_challenge_vet):
+The team design project is the most memorable part of the course. You work in a group to design and prototype a solution to a real-world engineering problem — nothing complex, usually something with materials they provide. Patel gives feedback during the process, not just at the end, which helps. The final presentation is the culmination.
+
+Reply (u/just_another_freshman):
+I took ENGR 1250 with Patel last fall. Easy course, good professor. The material isn't hard but Patel delivers it in a way that actually makes you think about why engineering matters beyond the technical stuff. The attendance thing is real — I skipped twice early in the semester and stopped after I saw how it was graded.
+
+Reply (u/engineering_ethics_fan):
+Also — no exams in the course with Patel. It's all assignments, participation, and the design project. This surprised me because it's so different from other engineering courses. Made the semester much lower-stress than I expected.
+
+Reply (u/first_year_maverick):
+No exams at all? That's wild for an engineering course. So basically show up, do the project, participate, and you're good?
+
+Reply (u/uta_engr_sophomore):
+Exactly. It's more of a professional development and teamwork course than a technical one. Patel is the right person to take it with if you want it to be a positive start to your engineering career at UTA. Show up, engage, and the grade takes care of itself.

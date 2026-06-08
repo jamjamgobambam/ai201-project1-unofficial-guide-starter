@@ -1,0 +1,30 @@
+SOURCE: Rate My Professors — University of Texas at Arlington
+PROFESSOR: Dr. Kosta
+COURSE: CS 3354 — Software Engineering
+DEPARTMENT: Computer Science
+
+---
+
+Review 1 | Rating: 4/5 | Difficulty: 3/5
+Dr. Kosta is one of the better CS professors at UTA. He knows the material really well and his lectures follow the slides closely, which makes studying easier. Exams are based mostly on lecture content and he does curve them — my midterm was curved about 8 points. Would definitely recommend taking notes in class.
+
+Review 2 | Rating: 5/5 | Difficulty: 3/5
+Took CS 3354 in Fall 2023. Kosta is super organized. He posts slides before class so you can follow along. There are two midterms and a final, all multiple choice plus a few short answer. He curved the second midterm by 10 points because the class average was low. Group project at the end of the semester — start early, the rubric is detailed but fair.
+
+Review 3 | Rating: 3/5 | Difficulty: 4/5
+The content is dry but Kosta makes it manageable. Lectures are 75 minutes and he goes fast. Exams feel harder than what was covered in class, but the curve saves you. I went in with a 68 on the first exam and ended up with a B after curve. Attendance is not mandatory but you will fall behind if you skip.
+
+Review 4 | Rating: 4/5 | Difficulty: 3/5
+Kosta is fair. He expects you to read the assigned chapters but honestly the lectures cover everything you need for the exams. The textbook helps for deeper understanding but I passed without opening it most weeks. Office hours are helpful if you go — he explains things differently one-on-one than in lecture. Curves are consistent, expect around 5–10 points added.
+
+Review 5 | Rating: 5/5 | Difficulty: 2/5
+Easy A if you pay attention. Kosta telegraphs what will be on the exam. He literally says "this will be on the midterm" during lecture. Shows up on time, ends on time, respectful of students. Group project is the main variable — pick your team carefully. My group did well but I heard other groups had issues with teammates not pulling weight.
+
+Review 6 | Rating: 2/5 | Difficulty: 4/5
+Not a fan. Kosta is knowledgeable but his teaching style is monotone and hard to follow for 75 minutes. Exams have questions that feel like trick questions. The curve helps but I wish the exams were written more clearly. Would not take again if I had a choice.
+
+Review 7 | Rating: 4/5 | Difficulty: 3/5
+Solid professor for Software Engineering. The course covers SDLC, Agile, UML diagrams, and testing. Kosta assigns weekly readings but only loosely tests them. Exams are the main grade component plus the group project. Curve on all exams — midterm 1 had about a 7-point curve, midterm 2 about 9 points. Final was curved less because the class did better overall.
+
+Review 8 | Rating: 3/5 | Difficulty: 3/5
+Middle-of-the-road professor. Gets the job done. Exams are fair with the curve. Slides are posted on Canvas. The group project involves building a small software system with documentation — not too bad if you start early. Grading feedback on the project was minimal which made it hard to improve between submissions.
