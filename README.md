@@ -1,9 +1,9 @@
-# The Unofficial Guide — Project 1
+# Project 1 Planning: The Unofficial Guide
 
-> **How to use this template:**
-> Complete each section *after* you've built and tested the corresponding part of your system.
-> Do not write placeholder text — if a section isn't done yet, leave it blank and come back.
-> Every section below is required for submission. One-liners will not receive full credit.
+> Write this document before you write any pipeline code.
+> Your spec and architecture diagram are what you'll use to direct AI tools (Claude, Copilot, etc.) to generate your implementation — the more specific they are, the more useful the generated code will be.
+> Update the Retrieval Approach and Chunking Strategy sections if you change your approach during implementation.
+> Update this file before starting any stretch features.
 
 ---
 
@@ -70,13 +70,13 @@ The splitter respects Markdown separators in this order: `\n---\n`, `\n## `, `\n
 
 ---
 
-## Embedding Model
+## Retrieval Approach
 
-<!-- Name the embedding model you used and explain your choice.
-     Then answer: if you were deploying this system for real users and cost wasn't a constraint,
-     what tradeoffs would you weigh in choosing a different model?
-     Consider: context length limits, multilingual support, accuracy on domain-specific text,
-     latency, and local vs. API-hosted. -->
+<!-- Which embedding model are you using (e.g., all-MiniLM-L6-v2 via sentence-transformers)?
+     How many chunks will you retrieve per query (top-k)?
+     If you were deploying this for real users and cost wasn't a constraint, what tradeoffs
+     would you weigh in choosing a different embedding model — context length, multilingual
+     support, accuracy on domain-specific text, latency? -->
 
 **Model used:** all-MiniLM-L6-v2 from sentence-transformers
 
@@ -87,16 +87,12 @@ When a question is asked, it is also converted into the same type of embedding. 
 **Production tradeoff reflection:**
 If this system is used by thousands of students, running everything locally with all-MiniLM-L6-v2 could cause problems. The model only handles up to 256 tokens, so longer chunks may get cut off at the end without warning, which can lose important information. To fix this in production, a better option would be a larger model like text-embedding-3-small, which can handle much longer text and reduce the risk of losing data during embedding.
 
----
+**Production Tradeoffs (Unconstrained Budget & Scale)**:
+If deploying this system to thousands of active Columbia students, local execution on this specific model introduces critical architectural bottlenecks. I would weigh the following upgrades:
 
-## Grounded Generation
+Context Length & Truncation Risks: all-MiniLM-L6-v2 has a hard input limit of 256 tokens. A dense 1,000-character chunk might occasionally overshoot this, causing the model to silently truncate the end of the text. In production, I would migrate to an API-based model like OpenAI's text-embedding-3-small (8,191 token limit) or a heavier open-source model like bge-large-en-v1.5 to guarantee zero data loss during vectorization.
 
-<!-- Explain how your system enforces grounding — how does it prevent the LLM from answering
-     beyond the retrieved documents?
-     Describe both your system prompt (what instruction you gave the model) and any structural
-     choices (e.g., how you formatted the context, whether you filtered low-relevance chunks).
-     Do not just say "I told it to use the documents" — show the actual instruction or explain
-     the mechanism. -->
+Domain-Specific Accuracy: Standard embedding models struggle with hyper-specific university lexicon. They do not inherently know that "Fundies," "Martha," and "Fundamentals of Computer Systems" are semantically identical. To solve this, I would implement a Reranker (like Cohere Rerank) post-retrieval. The vector database would retrieve the Top-20 chunks, and the Reranker would re-sort them based on deep semantic context before passing the absolute best 4 to the LLM.
 
 **System prompt grounding instruction:** 
 
@@ -152,11 +148,12 @@ Sources consulted: • r/columbia — Useful CS Classes • r/columbia — CS Pr
 
 ---
 
-## Evaluation Report
+## Evaluation Plan
 
-<!-- Run your 5 test questions from planning.md through your system and record the results.
-     Be honest — a partially accurate or inaccurate result that you explain well is more
-     valuable than a suspiciously perfect result. -->
+<!-- List your 5 test questions with their expected correct answers.
+     Questions should be specific enough that you can judge whether the system's response
+     is right or wrong. "What are good dining halls?" is too vague.
+     "What do students say about wait times at [dining hall name] during lunch?" is testable. -->
 
 The five test questions from the evaluation plan were run through the full RAG pipeline. The table below summarizes the results.
 
@@ -228,20 +225,19 @@ The five test questions from the evaluation plan were run through the full RAG p
 
 **Judgment: Accurate.** The system correctly refused to answer using the exact fallback phrase specified in the system prompt. It did not speculate or hallucinate information about a course that is outside its knowledge base.
 
----
+<!-- What could go wrong? Name at least two specific risks with reasoning.
+     Consider: noisy or inconsistent documents, missing source attribution, off-topic
+     retrieval, chunks that split key information across boundaries. -->
 
-## Failure Case Analysis
+1. The Lost Subject Problem (Chunking Risk)
 
-<!-- Identify at least one question where retrieval or generation did not work as expected.
-     Write a specific explanation of *why* it failed, tied to a part of the pipeline.
+The Risk: Reddit threads are conversational. If our text-splitting script cuts a long conversation in half, the AI might receive a chunk of text that contains a strong opinion, but doesn't explicitly state who or what the opinion is about.
 
-     "The answer was wrong" is not an explanation.
+Example: A student posts, "Has anyone taken Jae Woo Lee?" and someone replies, "Yes, his midterms are brutal." If our system splits those sentences into two different chunks, the database stores an isolated chunk that just says, "Yes, his midterms are brutal." When the AI reads that later, it won't know who "his" refers to, making the data useless.
 
-     "The relevant information was split across a chunk boundary, so retrieval returned
-     only half the context — the model didn't have enough to answer correctly" is an explanation.
+2. The Cut-Off Problem (Technical Risk)
 
-     "The embedding model treated the professor's nickname as out-of-vocabulary and returned
-     results from an unrelated review" is an explanation. -->
+The Risk: Our local embedding model (all-MiniLM-L6-v2) has a strict reading limit: it can only process about 256 "tokens" (words or pieces of words) at one time. If we accidentally feed it a chunk of text that is 300 tokens long, it doesn't give us a warning or an error. It just silently chops off the extra text at the end and throws it away.
 
 ### Q4 Chunk Boundary Split the Key Answer Across Two Chunks
 
@@ -276,18 +272,50 @@ The implementation changed the ingestion approach from Crawl4AI to `pdfplumber`,
 
 ---
 
-## AI Usage
+## AI Tool Plan
 
-<!-- Describe at least 2 specific instances where you used an AI tool during this project.
-     For each: what did you give the AI as input, what did it produce, and what did you
-     change, override, or direct differently?
+<!-- For each part of the pipeline below, describe:
+     - Which AI tool you plan to use (Claude, Copilot, ChatGPT, etc.)
+     - What you'll give it as input (which sections of this planning.md, which requirements)
+     - What you expect it to produce
+     - How you'll verify the output matches your spec
 
-     "I used Claude to help me code" is not sufficient.
-     "I gave Claude my Chunking Strategy section from planning.md and asked it to implement
-     chunk_text(). It returned a function using a fixed character split. I overrode the
-     chunk size from 500 to 200 because my documents are short reviews, not long guides." -->
+     "I'll use AI to help me code" is not a plan.
+     "I'll give Claude my Chunking Strategy section and ask it to implement chunk_text()
+     with my specified chunk size and overlap" is a plan. -->
 
-**Instance 1**
+**Milestone 3 — Ingestion and Chunking**
+AI Tool: Gemini 3.1 Pro / Claude Sonnet
+
+What you will give it as input: The Data Source Strategy and Chunking Strategy sections from this document.
+
+This exact instruction: "Write a Python script using Crawl4AI to convert our local course files to Markdown text. Then, use LangChain's RecursiveCharacterTextSplitter to split that text into chunks of 1,000 characters with a 150-character overlap."
+
+What you expect it to produce: A working Python script (ingest.py) that reads the files, cleans them up, cuts them into chunks, and prints out a quick test of Chunk #1 and Chunk #2 so we can verify the overlap.
+
+How you will verify the output: 
+1. Run the script and make sure no individual chunk is longer than 1,000 characters.
+2. Check the text at the end of Chunk 1 and the start of Chunk 2 to make sure the 150-character overlap is actually matching.
+
+**Milestone 4 — Embedding and Retrieval**
+AI Tool: Gemini 3.1 Pro / Claude Sonnet
+
+Input: The Retrieval Approach section from this document.
+
+Instruction: "Take the text chunks from Milestone 3. Write a Python script using the sentence-transformers library and the all-MiniLM-L6-v2 model to turn them into vectors. Save these vectors into a local, permanent ChromaDB database. Finally, write a search function that takes a user's question and returns the top 4 closest matching text chunks."
+
+Expected output: A Python script (build_index.py) that sets up the database, runs the embedding math, saves everything locally to a folder named ./chroma_db, and lets us test a search query.
+
+Output Verification: 
+1. Verify that a folder named chroma_db automatically appears in your project files after running the script.
+2. Type a test question like "Is Jae Woo Lee hard?" and verify that the database successfully returns 4 relevant text chunks about that professor.
+
+**Milestone 5 — Generation and Interface**
+AI Tool: Gemini 3.1 Pro / Claude Sonnet
+
+Input: The Evaluation Plan table, our strict system prompt constraints (no guessing!), and our Streamlit layout ideas.
+
+Instructions: "Connect our ChromaDB search function to the Groq API running llama-3.3-70b-versatile. Wrap all of this inside a clean Streamlit chat application (app.py). The interface should look like a standard chat room, hide the raw database chunks inside a drop-down expander menu, and remember the conversation history."
 
 
 **Instance 1**
@@ -301,7 +329,9 @@ The implementation changed the ingestion approach from Crawl4AI to `pdfplumber`,
 - *What I changed or overrode:*  
   The function was kept, but an additional cleanup step `_is_garbled()` was added because some PDFs still lost characters at the source due to clipping in the original file. The final pipeline became a two-step fix: better ordering + garble filtering.
 
-**Instance 2**
+Output Verification: 
+1. Open your terminal, run streamlit run app.py, and make sure the webpage loads.
+2. Copy and paste your 5 Test Questions from the Evaluation Plan table directly into the chat box. Verify that the answers match your expected answers perfectly and that the AI refuses to answer Question 5 (the Chemistry question) without hallucinating.
 
 - *What I gave the AI:*  
   A debugging case where a Reddit Agile Project Management thread was missing from retrieval results. Provided details about the ad-skipping logic failing when encountering deleted usernames.
