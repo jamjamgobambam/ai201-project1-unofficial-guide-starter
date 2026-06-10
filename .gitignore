@@ -14,6 +14,7 @@ env/
 
 # ChromaDB local storage
 chroma_db/
+chroma_path/
 chroma/
 
 # macOS

@@ -1,0 +1,72 @@
+## Evaluation Report
+
+This section evaluates the RAG system using 5 specific test questions based on the University of Houston Computer Science professor review profiles. The system was tested using a chunk size of 600, a chunk overlap of 100, and a top_k retrieval value of 4.
+
+### Test Cases
+
+#### Question 1
+* **Question:** What is Dr. Rizk's policy if your code does not compile on the server for COSC 2430?
+* **Ground-Truth Answer:** Dr. Rizk has a strict zero-tolerance policy where code that fails to compile on the departmental Linux server receives an automatic zero.
+* **System Output:** The grading rubrics for the programming assignments are incredibly strict, implying a harsh penalty, but the exact policy is not specified.
+* **Retrieved Chunks:** 
+  1. `source=documents/Dr_Carlos_Rincon_COSC3360.pdf`, page=1
+  2. `source=documents/Dr_Nouhad_Rizk_COSC2430.pdf`, page=0 (Metadata)
+  3. `source=documents/Dr_Nouhad_Rizk_COSC2430.pdf`, page=0 (15 hours requirement)
+  4. `source=documents/Dr_Carlos_Rincon_COSC3360.pdf`, page=0
+* **Evaluation:** **Inaccurate (Retrieval Failure)**. The vector database failed to retrieve the specific chunk containing the "automatic zero" rule. It pulled generic chunks about strict assignments from both Rizk and Rincon instead. Because the exact policy wasn't in the retrieved context, the LLM correctly refused to guess and stated the policy was not specified.
+
+#### Question 2
+* **Question:** How does Dr. Leiss deliver his lectures for COSC 3340, and what materials do you need to buy?
+* **Ground-Truth Answer:** Dr. Leiss teaches strictly using a physical whiteboard with no Canvas or PowerPoint slides, and students are required to purchase a specific textbook packet from the copy center.
+* **System Output:** Dr. Leiss delivers his lectures by writing on a physical whiteboard and moves fast, and you need to buy his specific printed course packet from the bookstore.
+* **Retrieved Chunks:**
+  1. `source=documents/Dr_Ernst_Leiss_COSC3340.pdf`, page=0
+  2. `source=documents/Dr_Ernst_Leiss_COSC3340.pdf`, page=0
+  3. `source=documents/Prof_Kevin_Long_COSC2440.pdf`, page=0
+  4. `source=documents/Dr_Dan_Biediger_COSC1437.pdf`, page=0
+* **Evaluation:** **Accurate**. The system successfully retrieved the highly relevant chunks from Dr. Leiss's document. The LLM perfectly synthesized both the whiteboard lecture style and the printed packet requirement into a single concise answer.
+
+#### Question 3
+* **Question:** What language are Dr. Rincon's Operating Systems projects written in, and how long are they?
+* **Ground-Truth Answer:** The projects are written in pure C and can span up to 15 pages of complex configurations.
+* **System Output:** The programming assignments in Dr. Rincon's Operating Systems class are written entirely in C and take forever to complete because you have to manage memory allocations and semaphores perfectly.
+* **Retrieved Chunks:**
+  1. `source=documents/Dr_Carlos_Rincon_COSC3360.pdf`, page=0
+  2. `source=documents/Dr_Carlos_Rincon_COSC3360.pdf`, page=0
+  3. `source=documents/Dr_Dan_Biediger_COSC1437.pdf`, page=0
+  4. `source=documents/Dr_Carlos_Rincon_COSC3360.pdf`, page=1
+* **Evaluation:** **Partially Accurate**. The system successfully confirmed the projects are written in C and correctly identified the heavy memory management workload. However, it missed the "15 pages" length detail, likely because the specific chunk containing the page length was ranked lower in the vector search than the chunks discussing semaphores.
+
+#### Question 4
+* **Question:** Does Dr. Solorio use pop quizzes in her classes?
+* **Ground-Truth Answer:** Yes, her Numeric Methods class includes random pop quizzes that check for baseline content understanding.
+* **System Output:** Yes, Dr. Solorio uses occasional pop quizzes in her classes, which count for 10% of the grade.
+* **Retrieved Chunks:**
+  1. `source=documents/Dr_Thamar_Solorio_CS201.pdf`, page=0
+  2. `source=documents/Dr_Thamar_Solorio_CS201.pdf`, page=0
+  3. `source=documents/Dr_Thamar_Solorio_CS201.pdf`, page=0
+  4. `source=documents/Dr_Dan_Biediger_COSC1437.pdf`, page=1
+* **Evaluation:** **Accurate**. The system retrieved the correct section of Dr. Solorio's document, and the LLM directly answered the question while successfully providing extra accurate context (the 10% grading weight) found in the text.
+
+#### Question 5 (Failure Case)
+* **Question:** What is the format of the exams for Data Structures?
+* **Ground-Truth Answer:** The exam format depends on the professor: Dr. Rizk uses automated server grading scripts and practical constraints, while Dr. Hilford uses syntax-heavy multiple-choice exams.
+* **System Output:** The format of the exams for Data Structures varies by professor, but for Dr. Nouhad Rizk's class, it involves working out algorithms by hand on paper, with a strong emphasis on time management.
+* **Retrieved Chunks:**
+ 1. `source=documents/Dr_Victoria_Hilford_COSC2430.pdf`, page=0
+ 2. `source=documents/Dr_Thamar_Solorio_CS201.pdf`, page=0
+ 3. `source=documents/Dr_Nouhad_Rizk_COSC2430.pdf`, page=0
+ 4. `source=documents/Prof_Kevin_Long_COSC2440.pdf`, page=0
+* **Evaluation:** **Partially Accurate (Incomplete Synthesis)**. The system recognized that the question was broad and correctly extracted Dr. Rizk's paper-based exam format from chunk 3. However, it completely ignored Dr. Hilford's exam format, even though her document was the top retrieved chunk.
+
+---
+
+### Failure Case Analysis
+
+A clear failure occurred in **Question 1**, where the system was unable to answer a specific policy question regarding Dr. Rizk's class. 
+
+**What the system returned:** The model provided a vague answer stating that the rubrics were "incredibly strict" but that the "exact policy is not specified." 
+
+**Root cause:** This is a classic **retrieval failure**. The LLM performed its job perfectly by refusing to hallucinate an answer that wasn't in its provided context window. The breakdown happened at the vector database level. Because the semantic search query ("What is Dr. Rizk's policy if your code does not compile...") heavily prioritized keywords like "code" and "compile", it pulled in generic chunks about coding from both Rizk and Rincon. The specific chunk containing the "automatic zero" rule was pushed out of the `top_k=4` limits.
+
+**What you would change to fix it:** To fix this, I would increase the `top_k` value from 4 to 6 or 8. Since the Groq Llama-3.3-70b model has a massive context window, feeding it a few extra retrieved chunks would give it a much higher mathematical probability of capturing the exact policy text without slowing down the generation speed. Additionally, implementing a "Hybrid Search" (combining semantic embeddings with traditional keyword search like BM25) would ensure exact phrase matches like "compile" always pull the right document.

@@ -9,114 +9,80 @@
 
 ## Domain
 
-<!-- What domain did you choose? Why is this knowledge valuable and hard to find through official channels? -->
+**What domain did you choose?** Student reviews and survival advice for Computer Science professors at the University of Houston (UH). 
+
+**Why is this knowledge valuable and hard to find through official channels?** Official course catalogs only tell you what topics a class covers. They don't tell you if a class is an impossible weed-out class, if the professor grades harshly, or if the exams are going to be on paper instead of a computer. Real student feedback is the only way to actually prepare for a semester. It's hard to find because university websites don't publish honest, negative reviews or professor quirks (like refusing to use Canvas), and official course evaluations are hidden from students.
 
 ---
 
 ## Documents
 
-<!-- List your specific sources: URLs, subreddit names, forum threads, or file descriptions.
-     Aim for at least 10 sources that together cover different subtopics or perspectives within your domain. -->
-
 | # | Source | Description | URL or location |
 |---|--------|-------------|-----------------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
-| 9 | | | |
-| 10 | | | |
+| 1 | Dr. Ernst Leiss (COSC 3340) | 10+ compiled student reviews focusing on Automata. Highlights whiteboard lectures, textbook packet requirements, and strict grading. | documents/Dr_Ernst_Leiss_COSC3340.pdf |
+| 2 | Dr. Nouhad Rizk (COSC 2430) | Course feedback for Data Structures. Details weed-out metrics, Linux server execution policies, and automated test rubrics. | documents/Dr_Nouhad_Rizk_COSC2430.pdf |
+| 3 | Dr. Thamar Solorio (CS 201) | Dataset covering Numeric Methods. Covers high-level lecture pacing, python-based lab structures, and pop quizzes. | documents/Dr_Thamar_Solorio_CS201.pdf |
+| 4 | Dr. Victoria Hilford (COSC 2430) | Reviews for Data Structures. Focuses on lecture slide formats, syntax-heavy multiple-choice exams, and project grading latency. | documents/Dr_Victoria_Hilford_COSC2430.pdf |
+| 5 | Dr. Dan Biediger (COSC 1437) | Reviews for Programming II. Discusses live coding in C++, transparent rubrics, and strict submission timing windows. | documents/Dr_Dan_Biediger_COSC1437.pdf |
+| 6 | Prof. Kevin Long (COSC 2440) | Feedback for Computer Architecture. Covers collaborative homework design, alternative grading curves, and open note allowances. | documents/Prof_Kevin_Long_COSC2440.pdf |
+| 7 | Dr. Carlos Rincon (COSC 3360) | High-density reviews for Operating Systems. Details 15-page project configurations in pure C and strict memory management. | documents/Dr_Carlos_Rincon_COSC3360.pdf |
+| 8 | Dr. Raj Singh (COSC 4351) | Senior capstone reviews for Software Engineering. Focuses on Agile development, enterprise tech stacks (Flask/React), and group work. | documents/Dr_Raj_Singh_COSC4351.pdf |
+| 9 | Dr. Zhigang Deng (COSC 4331) | Elective tracking data for Game Development. Outlines Unity/Unreal Engine project workflows and math requirements. | documents/Dr_Zhigang_Deng_COSC4331.pdf |
+| 10 | Dr. Jaspal Subhlok (COSC 3360) | Systems tracking reviews for Operating Systems. Highlights socket-based client-server architectures and difficult exams. | documents/Dr_Jaspal_Subhlok_COSC3360.pdf |
 
 ---
 
 ## Chunking Strategy
 
-<!-- How will you split documents into chunks?
-     State your chunk size (in tokens or characters), overlap size, and explain why those
-     numbers fit the structure of your documents.
-     A review-heavy corpus warrants different chunking than a long FAQ. -->
+**Chunk size:** 600 characters
 
-**Chunk size:**
+**Overlap:** 100 characters
 
-**Overlap:**
-
-**Reasoning:**
+**Reasoning:** The documents are made up of individual student reviews separated by lines (`---`). Most of these reviews are short paragraphs (about 200–400 characters). A chunk size of 600 is large enough to capture an entire review along with the professor's name and class at the top of the file. The 100-character overlap makes sure that if a longer review gets split, the second half will still carry over part of the previous sentence so the LLM doesn't lose the context of what is being talked about.
 
 ---
 
 ## Retrieval Approach
 
-<!-- Which embedding model are you using (e.g., all-MiniLM-L6-v2 via sentence-transformers)?
-     How many chunks will you retrieve per query (top-k)?
-     If you were deploying this for real users and cost wasn't a constraint, what tradeoffs
-     would you weigh in choosing a different embedding model — context length, multilingual
-     support, accuracy on domain-specific text, latency? -->
+**Embedding model:** `all-MiniLM-L6-v2` (via HuggingFace sentence-transformers)
 
-**Embedding model:**
+**Top-k:** 4
 
-**Top-k:**
-
-**Production tradeoff reflection:**
+**Production tradeoff reflection:** If cost wasn't a constraint for a real app, I would strongly consider using OpenAI's `text-embedding-3-small`. It handles much larger context lengths and understands conversational student slang better than small local models. However, the MiniLM model is free, runs locally on my laptop, and has zero API latency, which is perfect for this project scope. I chose a top-k of 4 so that if a question is broad, the system pulls enough variety to not miss the exact answer.
 
 ---
 
 ## Evaluation Plan
 
-<!-- List your 5 test questions with their expected correct answers.
-     Questions should be specific enough that you can judge whether the system's response
-     is right or wrong. "What are good dining halls?" is too vague.
-     "What do students say about wait times at [dining hall name] during lunch?" is testable. -->
-
 | # | Question | Expected answer |
 |---|----------|-----------------|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | What is Dr. Rizk's policy if your code does not compile on the server for COSC 2430? | She gives an automatic zero if it doesn't compile on the departmental Linux server. |
+| 2 | How does Dr. Leiss deliver his lectures for COSC 3340, and what materials do you need to buy? | He lectures strictly on a physical whiteboard (no Canvas), and you must buy a specific printed packet from the copy center. |
+| 3 | What language are Dr. Rincon's Operating Systems projects written in, and how long are they? | They are written in pure C and can be up to 15 pages long. |
+| 4 | Does Dr. Solorio use pop quizzes in her classes? | Yes, she uses occasional pop quizzes that count for 10% of the grade. |
+| 5 | What is the format of the exams for Data Structures? | It depends on the professor. Dr. Rizk uses automated server scripts and paper exams, while Dr. Hilford uses syntax-heavy multiple-choice exams. |
 
 ---
 
 ## Anticipated Challenges
 
-<!-- What could go wrong? Name at least two specific risks with reasoning.
-     Consider: noisy or inconsistent documents, missing source attribution, off-topic
-     retrieval, chunks that split key information across boundaries. -->
+1. **Professor Blending on Broad Queries:** If a user asks a broad question like "How are the exams for Data Structures?", the vector store will likely pull chunks from two different professors who teach that class (like Dr. Rizk and Dr. Hilford). The LLM might hallucinate and combine their policies into one fake, mixed-up answer.
 
-1.
-
-2.
+2. **Lost Metadata During Chunking:** Because the professor's name is only listed at the very top of the PDF, chunks at the bottom of the file might just say "He is a tough grader." If the vector search only pulls that bottom chunk, the LLM won't actually know *who* the review is talking about.
 
 ---
 
 ## Architecture
 
-<!-- Draw a diagram of your pipeline showing the five stages:
-     Document Ingestion → Chunking → Embedding + Vector Store → Retrieval → Generation
-     Label each stage with the tool or library you're using.
-     You can use ASCII art, a Mermaid diagram, or embed a sketch as an image.
-     You'll use this diagram as context when prompting AI tools to implement each stage. -->
-
----
-
-## AI Tool Plan
-
-<!-- For each part of the pipeline below, describe:
-     - Which AI tool you plan to use (Claude, Copilot, ChatGPT, etc.)
-     - What you'll give it as input (which sections of this planning.md, which requirements)
-     - What you expect it to produce
-     - How you'll verify the output matches your spec
-
-     "I'll use AI to help me code" is not a plan.
-     "I'll give Claude my Chunking Strategy section and ask it to implement chunk_text()
-     with my specified chunk size and overlap" is a plan. -->
-
-**Milestone 3 — Ingestion and chunking:**
-
-**Milestone 4 — Embedding and retrieval:**
-
-**Milestone 5 — Generation and interface:**
+```mermaid
+flowchart TD
+    A[Document Ingestion\nPyPDFDirectoryLoader] --> B[Chunking\nLangChain Text Splitter]
+    B --> C[Embedding\nall-MiniLM-L6-v2]
+    C --> D[(Vector Store\nChromaDB)]
+    
+    E[User Query] --> F[Semantic Search\nRetrieve Top-4 Chunks]
+    D --> F
+    
+    F --> G[Prompt Construction\nContext + Query]
+    G --> H[Generation\nGroq API: LLaMA 3.3 70B]
+    H --> I[Final Answer with Sources]
