@@ -44,9 +44,9 @@ because no single official source spells out industry-specific deadlines plainly
 
 ## Chunking Strategy
 
-**Chunk size:** 450 tokens (~1,800 characters)
+**Chunk size:** 120 words (~160 tokens) — revised down from 450 tokens after corpus measurement. Total corpus is ~6,500 words across 12 documents; 450-token chunks produced only 26 chunks (below the 50-chunk floor). 120-word chunks produce 74 chunks, with average chunk size of ~99 words — fine-grained enough for precise retrieval on this corpus size.
 
-**Overlap:** 75 tokens (~300 characters)
+**Overlap:** 30 words (~40 tokens) — scaled down proportionally from 75 tokens to match the reduced chunk size.
 
 **Reasoning:**
 
@@ -158,13 +158,23 @@ If cost were no constraint, I'd evaluate `text-embedding-3-large` (OpenAI) for h
 **Milestone 3 — Ingestion and chunking:**
 
 I'll give Claude this planning.md (Documents table + Chunking Strategy section) and ask it to implement two functions in `ingest.py`:
-
 - `fetch_and_save(url, doc_type, out_path)` — fetches HTML with BeautifulSoup or PDF with PyMuPDF, strips boilerplate nav/footer, prepends a metadata header (`SOURCE: <url>\nDOC_TYPE: <type>\n---\n`), and saves as `.txt`.
-
 - `chunk_text(text, chunk_size=450, overlap=75)` — tokenizes with `tiktoken`, slides a window across the text, and returns a list of `{"text": ..., "metadata": ...}` dicts.
-I'll verify by inspecting the first 3 chunks of the Cornell and Teamblind documents manually — checking that no chunk starts mid-sentence without context and that the overlap is present. 
+
+I'll verify by inspecting the first 3 chunks of the Cornell and Teamblind documents manually — checking that no chunk starts mid-sentence without context and that the overlap is present.
 
 **Milestone 4 — Embedding and retrieval:**
 
+I'll give Claude the Architecture diagram (Embedding + Vector Store and Retrieval boxes) and ask it to implement `embed_and_store.py` and `retrieve.py`:
+- `embed_and_store(chunks)` — initializes a persistent ChromaDB collection named `"internship_guide"`, encodes chunk texts with `all-MiniLM-L6-v2`, and upserts with metadata.
+- `retrieve(query, k=5)` — encodes the query with the same model, queries ChromaDB, and returns a list of `{"text": ..., "source_url": ..., "doc_type": ...}` dicts.
+
+I'll verify by running the 5 evaluation questions through `retrieve()` and confirming that at least one returned chunk is from the expected source document.
 
 **Milestone 5 — Generation and interface:**
+
+I'll give Claude the Generation box from the Architecture diagram, the system prompt design note from the AI Tool Plan table, and the 5 evaluation questions + expected answers. I'll ask it to implement:
+- `generate_answer(query, chunks)` — calls the Anthropic API with a system prompt instructing the model to cite `source_url` values inline and flag when peer opinion (Teamblind) contradicts official guidance (career center), then returns the response text.
+- A simple CLI loop in `main.py` that accepts a user query, calls `retrieve()`, calls `generate_answer()`, and prints the result with sources listed at the bottom.
+
+I'll verify by running all 5 evaluation questions end-to-end and checking whether each answer contains the expected factual content and cites the correct source URL.
