@@ -162,7 +162,7 @@ I'll give Claude this planning.md (Documents table + Chunking Strategy section) 
 - `fetch_and_save(url, doc_type, out_path)` — fetches HTML with BeautifulSoup or PDF with PyMuPDF, strips boilerplate nav/footer, prepends a metadata header (`SOURCE: <url>\nDOC_TYPE: <type>\n---\n`), and saves as `.txt`.
 
 - `chunk_text(text, chunk_size=450, overlap=75)` — tokenizes with `tiktoken`, slides a window across the text, and returns a list of `{"text": ..., "metadata": ...}` dicts.
-I'll verify by inspecting the first 3 chunks of the Cornell and Teamblind documents manually — checking that no chunk starts mid-sentence without context and that the overlap is present.
+I'll verify by inspecting the first 3 chunks of the Cornell and Teamblind documents manually — checking that no chunk starts mid-sentence without context and that the overlap is present. 
 
 **Milestone 4 — Embedding and retrieval:**
 
