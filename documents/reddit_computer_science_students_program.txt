@@ -1,0 +1,25 @@
+Source: Reddit
+Thread Title: Computer Science students... how do you feel about the program?
+URL: https://www.reddit.com/r/UMSL/comments/c7jvwn/computer_science_students_how_do_you_feel_about/
+
+Go to UMSL
+r/UMSL
+•
+7y ago
+mattaphorica
+Computer Science students... how do you feel about the program?
+
+I'm moving to St. Charles in a month or so and was hoping to go to UMSL for computer science. How do you feel about it?
+
+Are the teachers good? What about computers and programs used? I've heard Lindenwood uses programs from like 1989.
+
+Share
+Sort by:
+Tooindabush
+•
+7y ago
+
+I'll be heading into my last year in the fall, so far I feel pretty good about UMSL's cs program. The professors definitely seem qualified so no issues there and the cs students are a pretty tight knit group since we're all taking the same base classes so you'll find lots of help if needed. As far as being behind the times I'm sure there are a few things that could be updated, for example few classes are available online and only one class so far has introduced version control. I think I am using a program written by one of the staff from like 1991 but it works like a charm. That being said UMSL actually has a pretty good rep for CS which is why I chose it in the first place. AMA if you have questions!
+
+Reply
+Share

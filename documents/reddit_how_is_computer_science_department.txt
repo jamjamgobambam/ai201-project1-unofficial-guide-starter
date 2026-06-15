@@ -1,0 +1,64 @@
+Source: Reddit
+Thread Title: How is the Computer Science Department?
+URL: https://www.reddit.com/r/UMSL/comments/13b6t1k/how_is_the_computer_science_department/
+
+Go to UMSL
+r/UMSL
+•
+3y ago
+CautiousHoliday9135
+How is the Computer Science Department?
+
+I really don’t know much about it right now. I know it has some good distinctions in cybersecurity, but what is the quality of the computer science program in general?
+
+How does it compare to Mizzou, SLU, and WashU?
+
+Also, as a high school student that doesn’t know much about computer science right now, is anything I should know as a prospective student?
+
+Thank you
+
+Share
+Sort by:
+[deleted]
+•
+3y ago
+
+The whole school is shit. If you can, you can do better!
+
+Reply
+Share
+CautiousHoliday9135
+•
+3y ago
+
+Lmao, thanks. I’ll try.
+
+Reply
+Share
+CautiousHoliday9135
+•
+3y ago
+
+Do you about how good SLU or WashU’s programs are?
+
+theschis
+•
+3y ago
+
+It kinda depends what you want to do with your degree, but overall I would rate it “meh”. The fundamentals are the same anywhere, and tuition is much cheaper than any of those other schools you mention. But in terms of preparing you for a career in software, you won’t really get a cutting edge experience — when I graduated in 2019, the web development classes were a decade behind, they weren’t teaching fundamental things like what git is, and the career fairs were underwhelming.
+
+CautiousHoliday9135
+•
+3y ago
+
+Good to know, thanks :)
+
+CautiousHoliday9135
+•
+3y ago
+
+What can I study on my own right to get started on becoming a programmer? Right now I’m learning the basics of JS and Python.
+
+Thanks in advance
+
+2 more replies
