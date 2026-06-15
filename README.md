@@ -1,4 +1,4 @@
-# The Unofficial Guide — Project 1
+# The Vanderbilt Dining RAG Pipeline — Project 1
 
 A RAG (Retrieval-Augmented Generation) system that makes student-generated
 knowledge about **Vanderbilt University dining** searchable and answerable.
